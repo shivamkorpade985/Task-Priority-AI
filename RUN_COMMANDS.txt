@@ -1,0 +1,113 @@
+================================================================================
+🚀 HOW TO RUN THE TASK PRIORITY AI PROJECT (WINDOWS TERMINAL COMMANDS)
+================================================================================
+
+This file contains copy-pasteable terminal commands to run both the FastAPI
+backend and the React frontend on Windows. Follow the instructions for your
+preferred terminal shell.
+
+--------------------------------------------------------------------------------
+💡 OPTION A: POWERSHELL (RECOMMENDED FOR WINDOWS)
+--------------------------------------------------------------------------------
+
+[TERMINAL 1: BACKEND FastAPI]
+1. Open PowerShell and navigate to the project directory:
+   cd "C:\Users\DELL\Desktop\New folder\project-task-priority\project"
+
+2. Activate the Python Virtual Environment:
+   .\venv\Scripts\Activate.ps1
+   (Note: If you get a Execution Policy error, run: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass)
+
+3. (First time only) Install python dependencies and download the spaCy model:
+   pip install -r requirements.txt
+   python -m spacy download en_core_web_sm
+
+4. Start the backend server on port 8000:
+   uvicorn main:app --port 8000 --reload
+
+
+[TERMINAL 2: FRONTEND React]
+1. Open a SECOND PowerShell window and navigate to the frontend directory:
+   cd "C:\Users\DELL\Desktop\New folder\project-task-priority\frontend"
+
+2. (First time only) Install frontend node packages:
+   npm install
+
+3. Start the Vite React development server:
+   npm run dev
+
+--------------------------------------------------------------------------------
+💡 OPTION B: COMMAND PROMPT (CMD)
+--------------------------------------------------------------------------------
+
+[TERMINAL 1: BACKEND FastAPI]
+1. Open Command Prompt and navigate to the project directory:
+   cd "C:\Users\DELL\Desktop\New folder\project-task-priority\project"
+
+2. Activate the Python Virtual Environment:
+   call venv\Scripts\activate
+
+3. (First time only) Install python dependencies and download the spaCy model:
+   pip install -r requirements.txt
+   python -m spacy download en_core_web_sm
+
+4. Start the backend server on port 8000:
+   uvicorn main:app --port 8000 --reload
+
+
+[TERMINAL 2: FRONTEND React]
+1. Open a SECOND Command Prompt window and navigate to the frontend directory:
+   cd "C:\Users\DELL\Desktop\New folder\project-task-priority\frontend"
+
+2. (First time only) Install frontend node packages:
+   npm install
+
+3. Start the Vite React development server:
+   npm run dev
+
+--------------------------------------------------------------------------------
+🌟 ACCESSING THE APPLICATIONS
+--------------------------------------------------------------------------------
+
+Once both servers are running:
+- Frontend Client Web UI: Open http://localhost:3000 in your browser.
+- Backend API Docs (Swagger): Open http://localhost:8000/docs in your browser.
+
+--------------------------------------------------------------------------------
+🛠️ TROUBLESHOOTING: "Fatal error in launcher: Unable to create process..."
+--------------------------------------------------------------------------------
+
+If you see an error like:
+"Fatal error in launcher: Unable to create process using 'D:\...\python.exe'..."
+
+This is a classic Windows virtual environment bug. It happens because this project 
+was moved from another directory (e.g. from "D:\" to "C:\"). Python's internal virtual 
+environment scripts (.exe launchers) hardcode absolute paths.
+
+TO FIX IT, you must delete and recreate the virtual environment:
+
+1. Deactivate the broken environment:
+   deactivate
+
+2. Delete the broken 'venv' folder (Run this in the 'project' directory):
+   # If in PowerShell:
+   Remove-Item -Recurse -Force venv
+   # If in Command Prompt:
+   rmdir /s /q venv
+
+3. Create a fresh virtual environment:
+   python -m venv venv
+
+4. Activate it:
+   # PowerShell:
+   .\venv\Scripts\Activate.ps1
+   # Command Prompt:
+   call venv\Scripts\activate
+
+5. Reinstall dependencies:
+   pip install -r requirements.txt
+   python -m spacy download en_core_web_sm
+
+6. Run the server again:
+   uvicorn main:app --port 8000 --reload
+================================================================================
